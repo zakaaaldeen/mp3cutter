@@ -26,6 +26,7 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.transformer.*
+import androidx.media3.transformer.Composition
 import java.io.File
 import kotlin.math.log10
 
