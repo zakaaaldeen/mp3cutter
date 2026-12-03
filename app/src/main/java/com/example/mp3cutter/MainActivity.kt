@@ -29,7 +29,6 @@ import androidx.media3.transformer.*
 import java.io.File
 import kotlin.math.log10
 
-@UnstableApi
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,8 +80,7 @@ private fun saveToMusic(context: Context, file: File): Boolean {
     return true
 }
 
-@androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, UnstableApi::class)
 @Composable
 fun CutterScreen() {
     val context = LocalContext.current
@@ -122,7 +120,7 @@ fun CutterScreen() {
         enhancer?.let {
             val gainMb = if (volume > 1f) (2000 * log10(volume.toDouble())).toInt() else 0
             it.setTargetGain(gainMb)
-            it.enabled = volume > 1f
+            it.setEnabled(volume > 1f)
         }
     }
 
